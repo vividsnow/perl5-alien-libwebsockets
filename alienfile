@@ -40,6 +40,7 @@ share {
             '-DLWS_WITHOUT_TESTAPPS:BOOL=ON',
             '-DLWS_WITH_LIBCAP:BOOL=OFF',
             '-DLWS_WITH_SSL:BOOL=ON',
+            '-DLWS_WITH_HTTP3:BOOL=OFF',
             '-DLWS_WITHOUT_EXTENSIONS:BOOL=OFF',
             '-DLWS_WITH_EXTERNAL_POLL:BOOL=ON',
             '-DLWS_WITH_LIBUV:BOOL=OFF',
