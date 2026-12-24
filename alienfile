@@ -27,8 +27,10 @@ share {
         ? 'test -f "$(brew --prefix libev 2>/dev/null)/include/ev.h" 2>/dev/null'
         : 'echo "#include <ev.h>" | cc -E -x c - >/dev/null 2>&1');
 
+    # Out of the source tree: there the generated include/lws_config.h makes a
+    # dependency cycle that BSD make refuses.
     build [
-        ['%{cmake}',
+        ['%{cmake}', '-S', '.', '-B', '_build',
             @{ meta->prop->{plugin_build_cmake}->{args} },
             '-DCMAKE_INSTALL_PREFIX:PATH=%{.install.prefix}',
             '-DCMAKE_POSITION_INDEPENDENT_CODE:BOOL=ON',
@@ -46,9 +48,8 @@ share {
             '-DLWS_WITH_LIBUV:BOOL=OFF',
             '-DLWS_WITH_LIBEVENT:BOOL=OFF',
             '-DLWS_WITH_ZLIB:BOOL=ON',
-            '.'
         ],
-        ['%{make}'],
-        ['%{make}', 'install'],
+        ['%{cmake}', '--build', '_build'],
+        ['%{cmake}', '--build', '_build', '--target', 'install'],
     ];
 };
