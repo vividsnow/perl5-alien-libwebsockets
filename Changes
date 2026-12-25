@@ -1,6 +1,6 @@
 Revision history for Alien::libwebsockets
 
-0.06    2026-12-26
+0.06    2026-12-25
         - Build with an installed CMake 4.
         - Documentation: correct linking example, build requirements.
 
