@@ -70,7 +70,7 @@ jobs:
 
     - name: Install Perl Dependencies
       run: |
-        cpanm --notest URI Sort::Versions Alien::Build Alien::Build::Plugin::Download::GitHub
+        cpanm --notest URI Sort::Versions Mojo::DOM58 Alien::Build Alien::Build::Plugin::Download::GitHub
 
     - name: Build and Test
       env:
