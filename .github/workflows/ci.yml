@@ -70,11 +70,7 @@ jobs:
 
     - name: Install Perl Dependencies
       run: |
-        cpanm --notest URI Sort::Versions Alien::Build Alien::Build::Plugin::Download::GitHub Alien::cmake3
-        cmake3_dir=$(perl -MAlien::cmake3 -e 'print Alien::cmake3->dist_dir')
-        cp /usr/bin/cmake "$cmake3_dir/bin/cmake"
-        rm -rf "$cmake3_dir/share"
-        ln -s /usr/share "$cmake3_dir/share"
+        cpanm --notest URI Sort::Versions Mojo::DOM58 Alien::Build Alien::Build::Plugin::Download::GitHub
 
     - name: Build and Test
       env:
